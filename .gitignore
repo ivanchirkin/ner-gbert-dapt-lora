@@ -1,0 +1,25 @@
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large models / weights
+*.safetensors
+*.bin
+
+# TensorBoard / logs
+tb/
+events.out.tfevents.*
+*.log
+
+# Data (if large/private)
+data/full/

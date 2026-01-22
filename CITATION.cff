@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it."
+type: software
+title: "NER for German Military-Political Texts (DAPT + LoRA)"
+authors:
+  - family-names: "Chirkin"
+    given-names: "Ivan"
+    email: "ivan.chirkin@gmail.com"
+  - family-names: "Pakhomov"
+    given-names: "Ilia"
+    email: "-"
+version: "1.0.0"
+date-released: "2026-01-21"
+license: "MIT"

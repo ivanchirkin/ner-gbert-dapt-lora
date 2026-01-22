@@ -1,0 +1,139 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <title>NER LoRA Report — lora_ner_20260116_115353</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 1100px; }
+    code { background:#f6f8fa; padding:2px 5px; border-radius:6px; }
+    pre { background:#f6f8fa; padding:12px; border-radius:10px; overflow:auto; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <h1>Отчёт по дообучению NER (LoRA)</h1>
+  <p><b>Сгенерировано:</b> 2026-01-16 12:14:35</p>
+
+  
+<b>Краткий вывод:</b>
+<ul>
+  <li>Запуск: <code>lora_ner_20260116_115353</code></li>
+  <li>Валидация: F1=0.7447, Precision=0.6000, Recall=0.9813</li>
+  <li>Тест: F1=0.7610, Precision=0.6235, Recall=0.9764</li>
+  <li>Доля предсказанных не-O токенов на val: 0.1002</li>
+</ul>
+
+<b>Интерпретация:</b>
+<ul>
+  <li>Если F1 близок к 0 и non-O ratio ~0 — модель “залипла” в класс <code>O</code>.</li>
+  <li>Если F1 заметно &gt; 0 и non-O ratio &gt; 0 — модель реально извлекает сущности.</li>
+</ul>
+
+
+  
+<h2>Конфигурация</h2>
+<ul>
+  <li><b>Base model:</b> <code>/content/drive/MyDrive/Ner_Project/dapt_gbert_large/final_model</code></li>
+  <li><b>Final adapter:</b> <code>/content/drive/MyDrive/Ner_Project/LORA/lora_ner_20260116_115353/final_adapter</code></li>
+  <li><b>Splits:</b>
+    <ul>
+      <li>train: <code>/content/drive/MyDrive/Ner_Project/dapt_gbert_large/splits/train.jsonl</code></li>
+      <li>val: <code>/content/drive/MyDrive/Ner_Project/dapt_gbert_large/splits/val.jsonl</code></li>
+      <li>test: <code>/content/drive/MyDrive/Ner_Project/dapt_gbert_large/splits/test.jsonl</code></li>
+    </ul>
+  </li>
+</ul>
+
+<h3>Training</h3>
+<pre style="white-space:pre-wrap">{
+  "lr": 0.0002,
+  "epochs": 5,
+  "max_length": 256,
+  "train_bs": 16,
+  "eval_bs": 32,
+  "grad_accum": 1,
+  "eval_strategy": "steps",
+  "eval_steps": 250,
+  "save_strategy": "no"
+}</pre>
+
+<h3>LoRA</h3>
+<pre style="white-space:pre-wrap">{
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": [
+    "query",
+    "value"
+  ]
+}</pre>
+
+
+  <h2>Метки (label2id)</h2><pre> 0  B-LOC
+ 1  B-ORG
+ 2  B-PER
+ 3  B-UNIT
+ 4  B-WEAPON
+ 5  I-ORG
+ 6  I-PER
+ 7  I-UNIT
+ 8  I-WEAPON
+ 9  O</pre>
+
+  <h2>Статистика датасета</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>n_samples</th>
+      <th>tokens_mean</th>
+      <th>tokens_median</th>
+      <th>tokens_p95</th>
+      <th>entities_mean_per_sample</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>train</td>
+      <td>1600</td>
+      <td>26.360625</td>
+      <td>25.0</td>
+      <td>44.00</td>
+      <td>1.08125</td>
+    </tr>
+    <tr>
+      <td>val</td>
+      <td>200</td>
+      <td>25.805000</td>
+      <td>24.0</td>
+      <td>44.00</td>
+      <td>1.07000</td>
+    </tr>
+    <tr>
+      <td>test</td>
+      <td>200</td>
+      <td>27.285000</td>
+      <td>25.0</td>
+      <td>46.05</td>
+      <td>1.06000</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>Графики</h2><div style='margin:12px 0;'><h3>mentions_test.png</h3><img src='images/mentions_test.png' style='max-width:100%; border:1px solid #ddd; border-radius:8px; padding:6px;'/></div>
+<div style='margin:12px 0;'><h3>mentions_train.png</h3><img src='images/mentions_train.png' style='max-width:100%; border:1px solid #ddd; border-radius:8px; padding:6px;'/></div>
+<div style='margin:12px 0;'><h3>mentions_val.png</h3><img src='images/mentions_val.png' style='max-width:100%; border:1px solid #ddd; border-radius:8px; padding:6px;'/></div>
+
+  <h2>Диагностика</h2><p>trainer_state.json / log_history не найден — поэтому кривые обучения могут отсутствовать.</p>
+
+  <h2>Файлы</h2>
+  <ul>
+    <li><code>report.json</code> — сохранённые метрики и конфиг запуска</li>
+    <li><code>dataset_stats.json</code> — статистика датасетов</li>
+    <li><code>trainer_state.json</code> / <code>log_history.csv</code> — история обучения (если доступна)</li>
+    <li><code>train.log</code> — лог выполнения</li>
+  </ul>
+</body>
+</html>

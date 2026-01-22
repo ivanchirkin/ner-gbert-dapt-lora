@@ -1,0 +1,54 @@
+{
+  "run_name": "lora_ner_20260116_115353",
+  "model_dir": "/content/drive/MyDrive/Ner_Project/dapt_gbert_large/final_model",
+  "splits": {
+    "train": "/content/drive/MyDrive/Ner_Project/dapt_gbert_large/splits/train.jsonl",
+    "val": "/content/drive/MyDrive/Ner_Project/dapt_gbert_large/splits/val.jsonl",
+    "test": "/content/drive/MyDrive/Ner_Project/dapt_gbert_large/splits/test.jsonl"
+  },
+  "training": {
+    "lr": 0.0002,
+    "epochs": 5,
+    "max_length": 256,
+    "train_bs": 16,
+    "eval_bs": 32,
+    "grad_accum": 1,
+    "eval_strategy": "steps",
+    "eval_steps": 250,
+    "save_strategy": "no"
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "query",
+      "value"
+    ]
+  },
+  "val_metrics": {
+    "eval_loss": 0.07548144459724426,
+    "eval_overall_precision": 0.6,
+    "eval_overall_recall": 0.9813084112149533,
+    "eval_overall_f1": 0.7446808510638298,
+    "eval_overall_accuracy": 0.9645417554737454,
+    "eval_runtime": 0.3592,
+    "eval_samples_per_second": 556.717,
+    "eval_steps_per_second": 19.485,
+    "epoch": 5.0
+  },
+  "test_metrics": {
+    "eval_loss": 0.059031639248132706,
+    "eval_overall_precision": 0.6234939759036144,
+    "eval_overall_recall": 0.9764150943396226,
+    "eval_overall_f1": 0.7610294117647058,
+    "eval_overall_accuracy": 0.9706798607293384,
+    "eval_runtime": 0.3616,
+    "eval_samples_per_second": 553.089,
+    "eval_steps_per_second": 19.358,
+    "epoch": 5.0
+  },
+  "val_pred_non_o_ratio": 0.10017438480914552,
+  "final_adapter_dir": "/content/drive/MyDrive/Ner_Project/LORA/lora_ner_20260116_115353/final_adapter",
+  "log_file": "/content/drive/MyDrive/Ner_Project/LORA/lora_ner_20260116_115353/logs/train.log"
+}

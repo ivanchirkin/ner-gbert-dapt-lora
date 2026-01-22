@@ -1,0 +1,68 @@
+{
+  "train": {
+    "name": "train",
+    "n_samples": 1600,
+    "tokens_mean": 26.360625,
+    "tokens_median": 25.0,
+    "tokens_p95": 44.0,
+    "entities_mean_per_sample": 1.08125,
+    "entity_mentions_B": {
+      "UNIT": 353,
+      "WEAPON": 331,
+      "LOC": 365,
+      "PER": 336,
+      "ORG": 345
+    },
+    "samples_with_entity_ratio": {
+      "UNIT": 0.21625,
+      "WEAPON": 0.200625,
+      "LOC": 0.215625,
+      "PER": 0.20875,
+      "ORG": 0.211875
+    }
+  },
+  "val": {
+    "name": "val",
+    "n_samples": 200,
+    "tokens_mean": 25.805,
+    "tokens_median": 24.0,
+    "tokens_p95": 44.0,
+    "entities_mean_per_sample": 1.07,
+    "entity_mentions_B": {
+      "ORG": 43,
+      "WEAPON": 40,
+      "UNIT": 48,
+      "LOC": 47,
+      "PER": 36
+    },
+    "samples_with_entity_ratio": {
+      "ORG": 0.2,
+      "WEAPON": 0.2,
+      "UNIT": 0.24,
+      "LOC": 0.23,
+      "PER": 0.18
+    }
+  },
+  "test": {
+    "name": "test",
+    "n_samples": 200,
+    "tokens_mean": 27.285,
+    "tokens_median": 25.0,
+    "tokens_p95": 46.04999999999998,
+    "entities_mean_per_sample": 1.06,
+    "entity_mentions_B": {
+      "WEAPON": 45,
+      "UNIT": 47,
+      "ORG": 31,
+      "PER": 40,
+      "LOC": 49
+    },
+    "samples_with_entity_ratio": {
+      "WEAPON": 0.215,
+      "UNIT": 0.235,
+      "ORG": 0.155,
+      "PER": 0.19,
+      "LOC": 0.23
+    }
+  }
+}
