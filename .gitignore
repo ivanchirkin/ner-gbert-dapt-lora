@@ -24,3 +24,15 @@ events.out.tfevents.*
 # Data (if large/private)
 data/full/
 *.zip
+
+# Local heavy artifacts (stored on Hugging Face)
+final_model/
+final_adapter/
+dataset/
+final_model-*.zip
+final_adapter-*.zip
+
+# Extra duplicates in repo root
+dataset_stats.json
+label2id.json
+
