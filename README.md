@@ -57,3 +57,6 @@ pip install -r requirements.txt
   - `train.entity_mentions_B.PER`: 336
   - `train.entity_mentions_B.ORG`: 345
 
+## Training
+- DAPT (MLM): `notebooks/01_dapt_mlm.ipynb`
+- LoRA for NER: `notebooks/02_lora_ner.ipynb`
