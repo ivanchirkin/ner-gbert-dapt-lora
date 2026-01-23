@@ -39,3 +39,20 @@ pip install -r requirements.txt
   --base_model IvanChirkin1994/gbert-large-dapt-milpol-de `
   --adapter IvanChirkin1994/gbert-large-lora-ner-milpol-de `
   --text "Hier steht ein Beispieltext fuer die Erkennung von Entitaeten."
+
+
+## Results
+
+- Test metrics (from `reports_ner/report.json`): **F1=0.745**, **Precision=0.600**, **Recall=0.981**.
+
+- Dataset stats (from `reports_ner/dataset_stats.json`):
+  - `train.n_samples`: 1600
+  - `train.tokens_mean`: 26.360625
+  - `train.tokens_median`: 25.0
+  - `train.tokens_p95`: 44.0
+  - `train.entities_mean_per_sample`: 1.08125
+  - `train.entity_mentions_B.UNIT`: 353
+  - `train.entity_mentions_B.WEAPON`: 331
+  - `train.entity_mentions_B.LOC`: 365
+  - `train.entity_mentions_B.PER`: 336
+  - `train.entity_mentions_B.ORG`: 345
